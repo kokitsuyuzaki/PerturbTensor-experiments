@@ -1,0 +1,9 @@
+date: 2026-11-28T23:42:34+09:00
+PerturbTensor: 49f4080 (0.2.1)
+python 3.11.18
+torch 2.15.0+cu132 cuda True
+numpy 2.4.6 scipy 1.17.1 pandas 2.3.3 sklearn 1.9.1
+cpu:  x 32 threads
+gpu: NVIDIA RTX 6000 Ada Generation
+threads per worker: 1 (OMP/MKL/OPENBLAS/torch); all fits on CPU
+GEARS env (ptexp-gears): cell-gears 0.1.2, used only to generate the official splits

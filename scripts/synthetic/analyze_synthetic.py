@@ -62,6 +62,8 @@ for r, noise in enumerate(sorted(d.noise.unique())):
         ax.axhline(1.0, color=COLORS["additive"], lw=1, ls="--")
         ax.set_xscale("log")
         ax.set_yscale("log")
+        ax.set_xticks([5, 10, 20, 40, 80], ["5", "10", "20", "40", "80"])
+        ax.minorticks_off()
         ax.set_title(f"{sc}, noise {noise}", fontsize=10)
         if r == 1:
             ax.set_xlabel("observed pairs (%)")
