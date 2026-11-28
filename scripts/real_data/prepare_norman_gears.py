@@ -45,6 +45,6 @@ for r, c in enumerate(conds):
 print("cells x genes", X.shape, "| condition labels", len(conds),
       "| cells per label: min %d, median %d, max %d" % (n.min(), np.median(n), n.max()))
 np.savez_compressed(
-    "data/norman_gears_pb.npz", Y=Y, n=n, Ya=Ya, na=na, Yb=Yb, nb=nb, conditions=conds,
+    "data/norman_gears_pb.npz", Y=Y, n=n, Ya=Ya, na=na, Yb=Yb, nb=nb, conditions=conds.astype(str),
     de20=de20, gene_ids=np.array(gene_ids), genes=np.asarray(adata.var["gene_name"].astype(str)),
 )

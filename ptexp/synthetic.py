@@ -6,7 +6,7 @@ import numpy as np
 from perturbtensor import combos_to_design
 from perturbtensor.simulate import all_combos
 
-SCENARIOS = ("aligned", "partial", "subspace", "unrelated")
+SCENARIOS = ("aligned", "partial", "subspace", "unrelated", "fullrank", "none")
 
 
 def make_factors(G, P, R, scenario, interaction_scale, rng):
@@ -25,14 +25,26 @@ def make_factors(G, P, R, scenario, interaction_scale, rng):
         U2 = U @ Q
     elif scenario == "unrelated":
         U2 = rng.standard_normal((G, R))
+    elif scenario in ("fullrank", "none"):
+        U2 = U.copy()
     else:
         raise ValueError(scenario)
-    return dict(mu=rng.standard_normal(G), U=U, V=V, U2=U2, W=W, lam=lam)
+    f = dict(mu=rng.standard_normal(G), U=U, V=V, U2=U2, W=W, lam=lam)
+    if scenario == "none":  # purely additive truth
+        f["W"] = np.zeros_like(W)
+    if scenario == "fullrank":
+        # no low-rank structure: every pair has an independent interaction profile with the
+        # same expected squared norm as in the low-rank scenarios (R * interaction_scale^4 per gene)
+        T = rng.standard_normal((P, P, G)) * np.sqrt(R) * interaction_scale ** 2
+        f["T2_dense"] = (T + T.transpose(1, 0, 2)) / np.sqrt(2)
+    return f
 
 
 def interaction(f, pairs):
     """True pairwise coefficients T2[:, i, j], shape (n_pairs, G)."""
     i, j = np.asarray(pairs).T
+    if "T2_dense" in f:
+        return f["T2_dense"][i, j]
     return (f["W"][i] * f["W"][j] * f["lam"]) @ f["U2"].T
 
 
