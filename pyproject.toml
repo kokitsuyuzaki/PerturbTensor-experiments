@@ -1,0 +1,13 @@
+[project]
+name = "ptexp"
+version = "0.0.0"
+description = "Benchmarks for PerturbTensor"
+requires-python = ">=3.10"
+dependencies = ["perturbtensor", "numpy", "scipy", "pandas", "anndata", "h5py", "matplotlib"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ptexp"]

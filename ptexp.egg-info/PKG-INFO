@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: ptexp
+Version: 0.0.0
+Summary: Benchmarks for PerturbTensor
+Requires-Python: >=3.10
+License-File: LICENSE
+Requires-Dist: perturbtensor
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pandas
+Requires-Dist: anndata
+Requires-Dist: h5py
+Requires-Dist: matplotlib
+Dynamic: license-file
