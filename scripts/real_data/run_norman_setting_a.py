@@ -144,5 +144,6 @@ if __name__ == "__main__":
     with Pool(a.workers, initializer=init) as pool:
         for rows in pool.imap_unordered(run, jobs):
             res += rows
+            pd.DataFrame(res).to_csv(a.out + ".partial", index=False)  # keep partial results
     pd.DataFrame(res).sort_values(["seed", "frac", "method", "pair"]).to_csv(a.out, index=False)
     print(f"{len(jobs)} jobs, {time.time() - t0:.0f} s -> {a.out}")

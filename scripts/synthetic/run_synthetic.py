@@ -70,8 +70,13 @@ if __name__ == "__main__":
     if a.quick:
         jobs = [("aligned", 0.1, 0.3, 0), ("fullrank", 0.4, 1.0, 0), ("none", 0.2, 0.3, 0)]
     t0 = time.time()
+    rows = []
     with Pool(a.workers) as pool:
-        rows = [r for rs in pool.imap_unordered(run, jobs) for r in rs]
+        for k, rs in enumerate(pool.imap_unordered(run, jobs)):
+            rows += rs
+            if k % 10 == 0:  # keep partial results on disk
+                pd.DataFrame(rows).to_csv(a.out + ".partial", index=False)
     pd.DataFrame(rows).sort_values(["scenario", "frac", "noise", "seed", "method"]).to_csv(
         a.out, index=False)
+    os.remove(a.out + ".partial")
     print(f"{len(jobs)} data sets, {time.time() - t0:.0f} s -> {a.out}")

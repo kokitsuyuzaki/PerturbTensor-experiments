@@ -71,15 +71,20 @@ def select_and_fit(kind, X, Y, n, grid, seed, n_folds=3, device="cpu"):
         errs = []
         for held in folds:
             keep = np.setdiff1d(np.arange(X.shape[0]), held)
-            m = fit_factor_model(kind, X[keep], Y[keep], n[keep], rank, l2, seed, device)
-            errs.append(weighted_mse(m.predict(X[held]), Y[held], n[held]))
+            try:
+                m = fit_factor_model(kind, X[keep], Y[keep], n[keep], rank, l2, seed, device)
+                errs.append(weighted_mse(m.predict(X[held]), Y[held], n[held]))
+            except FloatingPointError:  # every restart diverged: this grid point is unusable
+                errs.append(np.inf)
         table.append(dict(rank=rank, l2=l2, cv_mse=float(np.mean(errs)) if errs else np.nan))
-    if folds:
-        best = min(table, key=lambda r: r["cv_mse"])
-    else:
-        best = table[0]
-    model = fit_factor_model(kind, X, Y, n, best["rank"], best["l2"], seed, device)
-    return model, best, table
+    order = sorted(table, key=lambda r: r["cv_mse"]) if folds else list(table)
+    for best in order:  # fall back to the next-best grid point if the refit diverges
+        try:
+            model = fit_factor_model(kind, X, Y, n, best["rank"], best["l2"], seed, device)
+            return model, best, table
+        except FloatingPointError:
+            continue
+    raise FloatingPointError(f"{kind}: all grid points diverged")
 
 
 def make_grid(ranks, l2s):
