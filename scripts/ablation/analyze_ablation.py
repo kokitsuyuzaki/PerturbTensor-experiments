@@ -255,11 +255,23 @@ plt.close(fig)
 
 # 2 singles only vs singles + doubles
 fig, ax = plt.subplots(figsize=(5.6, 4.2))
+def spread(values, gap=0.024):
+    """Label positions: the values, pushed apart to at least `gap`."""
+    pos = {}
+    last = -np.inf
+    for m, v in sorted(values.items(), key=lambda kv: kv[1]):
+        last = max(v, last + gap)
+        pos[m] = last
+    return pos
+
+
+ends = [{m: summ.loc[m + d, "l2"] for m in MODEL} for d in "12"]
+at = [spread(e) for e in ends]
 for m in MODEL:
-    y = [summ.loc[m + "1", "l2"], summ.loc[m + "2", "l2"]]
+    y = [ends[0][m], ends[1][m]]
     ax.plot([0, 1], y, "-o", color=COLOR[m], lw=2, ms=7)
-    ax.text(1.04, y[1], f"{MODEL[m]}  {y[1]:.3f}", va="center", fontsize=8)
-    ax.text(-0.04, y[0], f"{y[0]:.3f}", va="center", ha="right", fontsize=8)
+    ax.text(1.06, at[1][m], f"{MODEL[m]}  {y[1]:.3f}", va="center", fontsize=8)
+    ax.text(-0.06, at[0][m], f"{y[0]:.3f}", va="center", ha="right", fontsize=8)
 ax.set_xticks([0, 1], ["control + singles", "control + singles\n+ training doubles"])
 ax.set_xlim(-0.25, 2.1)
 ax.set_ylabel("mean L2 distance")

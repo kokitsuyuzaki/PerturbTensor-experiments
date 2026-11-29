@@ -1,0 +1,3 @@
+baseline,alternative,l2_reduction,seeds_improved,gene_interval_lo,gene_interval_hi,consistent,verdict
+B2,E2,0.021683740717542532,5,0.021168346590044827,0.09374695371418716,True,the additional value of the rank constraint is limited
+B2,D2,0.005785089519240394,5,0.0055133784786868065,0.029546942861323925,True,the additional value of the rank constraint is limited

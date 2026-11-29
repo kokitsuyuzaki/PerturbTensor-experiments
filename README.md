@@ -28,6 +28,7 @@
 
 - [`docs/PoC_summary.md`](docs/PoC_summary.md)：全 PoC の結果の要約と最終判定
 - [`docs/final_PoC_report.md`](docs/final_PoC_report.md)：Norman 実データでの最終 PoC の報告
+- [`docs/additive_ablation_report.md`](docs/additive_ablation_report.md)：追加検証。低ランク加法モデルの改善要因の切り分け（`scripts/ablation/`）
 - [`docs/final_go_no_go.md`](docs/final_go_no_go.md)：最終 PoC の基準（評価前に確定）
 - [`docs/PoC_report.md`](docs/PoC_report.md)：最初の PoC の報告
 - [`docs/go_no_go.md`](docs/go_no_go.md)：事前に確定した Go/No-Go 基準と変更履歴

@@ -13,3 +13,5 @@ baselines (additive, lowrank_additive, independent, fm, shared) reused from the 
 
 final PoC on Norman (2026-11-29): PerturbTensor cc0dbbd (0.3.0); same python/torch/numpy/scipy as above; networkx 3.6.1;
 28 worker processes, 1 thread each, CPU only; cross-validation 2658 s, final fits 40 s
+
+2026-11-29 additive ablation: scripts/ablation (closed-form numpy/scipy; E = PerturbTensor 0.3.0, same env as the final PoC)
