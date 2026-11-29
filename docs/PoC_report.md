@@ -2,6 +2,10 @@
 
 2026-11-28。対象：PerturbTensor v0.2.1（commit `49f4080`）。基準は `docs/go_no_go.md`、調査は `docs/benchmark_survey.md`。
 
+> **追記（2026-11-29）**：この報告の後、二段階推定（v0.3.0）による一度限りの再判定を行った。
+> Gate 2 は INCONCLUSIVE で、最終判定は No-Go である。結果は [`PoC_summary.md`](PoC_summary.md) の 5 節以降にある。
+> 以下は最初の PoC（同時最適化、v0.2.1）の報告で、内容は変更していない。
+
 ## 結論
 
 **Gate 2（合成データ）で FAIL。事前に決めた運用ルールに従い、実データ（Norman）以降のベンチマークは実行せずに終了した。**
@@ -164,3 +168,15 @@ python scripts/synthetic/diagnose_gate2.py         # 原因分析
 - 図：`figures/synthetic_heldout_pairs.png`
 - 計算環境：`results/environment.txt`
 - パッケージ側の確認：`results/package_checks/`
+
+二段階推定による再判定（パッケージ v0.3.0、commit `80ee4b8`）：
+
+```bash
+python scripts/synthetic/run_two_stage.py          # 約 75 分（28 プロセス）
+python scripts/synthetic/check_reuse.py            # 比較対象の再利用の確認
+python scripts/synthetic/analyze_two_stage.py      # 判定、原因分析、図
+```
+
+- 結果：`results/synthetic/`（`two_stage.csv`、`two_stage_diagnostics.csv`、`gate2_two_stage_verdict.csv`、
+  `two_stage_reductions.csv`、`gate2_two_stage_report.txt`、`reuse_check.csv`）
+- 図：`figures/synthetic_two_stage.png`

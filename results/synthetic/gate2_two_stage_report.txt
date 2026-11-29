@@ -1,0 +1,176 @@
+== Gate 2 (aligned, 5-20% of pairs; thresholds: a 10%, b 5%, c 5%; >= 75% positive)
+                                         method  n  a_median  a_pos G2-a  b_median  b_pos         G2-b  c_median  c_pos         G2-c        Gate2
+                        joint (previous result) 60     0.764  0.917 PASS     0.026  0.567 INCONCLUSIVE    -0.039  0.450         FAIL         FAIL
+                  two-stage, CV choice [FORMAL] 60     0.761  0.967 PASS     0.086  0.650 INCONCLUSIVE     0.094  0.650 INCONCLUSIVE INCONCLUSIVE
+                        two-stage, stage 2 only 60     0.443  1.000 PASS    -0.220  0.433         FAIL     0.091  0.717 INCONCLUSIVE         FAIL
+                            two-stage + stage 3 60     0.768  0.967 PASS     0.086  0.650 INCONCLUSIVE     0.094  0.667 INCONCLUSIVE INCONCLUSIVE
+                stage 2 with fixed main effects 60     0.320  0.950 PASS    -0.429  0.317         FAIL    -0.104  0.467         FAIL         FAIL
+SVD basis and main effects fixed (literal spec) 60     0.185  0.900 PASS    -0.892  0.150         FAIL    -1.104  0.100         FAIL         FAIL
+                        ORACLE: true gene space 60     0.521  1.000 PASS    -0.411  0.333         FAIL     0.257  0.867         PASS         FAIL
+                           ORACLE: true U fixed 60     0.552  1.000 PASS    -0.366  0.400         FAIL     0.431  0.867         PASS         FAIL
+
+FORMAL VERDICT (two_stage_cv): Gate 2 = INCONCLUSIVE  [G2-a PASS, G2-b INCONCLUSIVE, G2-c INCONCLUSIVE]
+
+== two_stage_cv by condition (aligned; median reduction / share positive). frac >= 0.4 is outside the gate
+            vs_additive  vs_lowrank  vs_independent  vs_additive_pos  vs_lowrank_pos  vs_independent_pos
+frac noise                                                                                              
+0.05 0.3          0.311       0.109          -0.073              1.0             0.9                 0.4
+     1.0          0.774      -0.022           0.095              1.0             0.3                 0.9
+0.10 0.3          0.279       0.086          -0.003              0.9             0.7                 0.5
+     1.0          0.756      -0.173           0.071              0.9             0.1                 0.6
+0.20 0.3          0.925       0.899           0.748              1.0             1.0                 0.8
+     1.0          0.903       0.411           0.531              1.0             0.9                 0.7
+0.40 0.3          0.985       0.976           0.908              1.0             1.0                 1.0
+     1.0          0.970       0.758           0.685              1.0             1.0                 0.9
+0.80 0.3          0.993       0.990           0.893              1.0             1.0                 1.0
+     1.0          0.987       0.891           0.872              1.0             1.0                 1.0
+
+supplementary (not the gate): aligned, frac >= 20%: {'vs_additive': (np.float64(0.972), np.float64(1.0)), 'vs_lowrank': (np.float64(0.894), np.float64(0.98)), 'vs_independent': (np.float64(0.829), np.float64(0.9))}
+
+== relative interaction error on held-out pairs (median of inter_mse / mean T2^2; 1 = as bad as predicting no interaction)
+method      independent     fm  shared  two_stage_cv  two_stage  two_stage_refine  subspace_nomain  fixed_nomain  oracle_subspace  oracle_U_fixed
+frac noise                                                                                                                                       
+0.05 0.3          1.065  1.032   1.117         1.103      1.020             1.103            1.031         1.205            1.069           1.081
+     1.0          1.455  1.143   1.197         1.290      1.402             1.290            1.584         2.700            1.082           1.183
+0.10 0.3          1.211  1.114   1.661         1.201      0.935             1.201            1.193         1.311            0.868           0.557
+     1.0          1.877  1.901   1.526         1.637      1.633             1.637            3.442         5.266            1.099           0.946
+0.20 0.3          0.372  0.384   0.285         0.099      0.299             0.080            0.204         0.922            0.158           0.047
+     1.0          1.085  1.286   0.885         0.562      0.713             0.562            4.673         5.344            0.321           0.201
+0.40 0.3          0.066  0.078   0.068         0.006      0.128             0.006            0.436         0.847            0.004           0.003
+     1.0          0.335  0.336   0.146         0.107      0.282             0.107            4.681         4.800            0.040           0.032
+0.80 0.3          0.013  0.020   0.001         0.001      0.421             0.001            0.479         0.754            0.001           0.001
+     1.0          0.146  0.172   0.054         0.019      5.149             0.019            5.382         4.740            0.013           0.012
+
+== held-out pair prediction MSE (median)
+method      additive  lowrank_additive  independent  shared  two_stage_cv  two_stage  two_stage_refine  subspace_nomain  fixed_nomain  oracle_subspace  oracle_U_fixed
+frac noise                                                                                                                                                            
+0.05 0.3       0.552             0.423        0.356   0.376         0.371      0.409             0.371            0.435         0.472            0.460           0.426
+     1.0       3.249             0.703        0.898   0.722         0.740      2.108             0.740            2.528         2.960            1.609           1.581
+0.10 0.3       0.552             0.437        0.469   0.587         0.358      0.323             0.358            0.492         0.495            0.367           0.261
+     1.0       3.248             0.628        0.791   0.714         0.823      1.582             0.823            1.973         2.696            1.494           1.510
+0.20 0.3       0.551             0.429        0.128   0.114         0.051      0.164             0.042            0.168         0.325            0.161           0.112
+     1.0       3.243             0.540        0.478   0.431         0.320      1.055             0.320            1.452         1.747            1.165           1.143
+0.40 0.3       0.551             0.395        0.030   0.024         0.008      0.058             0.008            0.058         0.271            0.094           0.094
+     1.0       3.244             0.464        0.170   0.128         0.100      0.599             0.100            0.674         1.236            1.045           1.043
+0.80 0.3       0.578             0.369        0.008   0.004         0.004      0.050             0.004            0.052         0.210            0.091           0.091
+     1.0       3.279             0.406        0.082   0.048         0.043      0.521             0.043            0.579         1.095            1.014           1.014
+
+== identifiability of the observed-pair graph (aligned; mean over seeds)
+frac                            0.05   0.10   0.20  0.40   0.80
+n_train_pairs                  10.00  19.00  38.00  76.0  152.0
+deg_min                         0.00   0.00   0.90   3.8   12.1
+deg_mean                        1.00   1.90   3.80   7.6   15.2
+n_isolated                      7.10   2.60   0.20   0.0    0.0
+n_deg_le1                      14.60   8.10   1.50   0.1    0.0
+n_components                   10.20   3.90   1.20   1.0    1.0
+connected                       0.00   0.00   0.80   1.0    1.0
+frac_vertices_in_nonbipartite   0.04   0.84   0.99   1.0    1.0
+deficiency_U_known             50.00  14.00   1.00   0.0    0.0
+deficiency_subspace            70.00  25.00   1.00   0.0    0.0
+U_known_identifiable            0.00   0.00   0.80   1.0    1.0
+subspace_identifiable           0.00   0.00   0.80   1.0    1.0
+
+== stage 1 (aligned; median): main-effect error and angle between true and estimated gene space
+            main_rel_ls  main_rel_rank5  angle_max_deg  angle_mean_deg
+frac noise                                                            
+0.05 0.3         0.0330          0.0079         9.6148          4.9085
+     1.0         0.3664          0.2708        75.7658         25.0465
+0.10 0.3         0.0330          0.0079         9.6148          4.9085
+     1.0         0.3664          0.2708        75.7658         25.0465
+0.20 0.3         0.0330          0.0079         9.6148          4.9085
+     1.0         0.3664          0.2708        75.7658         25.0465
+0.40 0.3         0.0330          0.0079         9.6148          4.9085
+     1.0         0.3664          0.2708        75.7658         25.0465
+0.80 0.3         0.0330          0.0079         9.6148          4.9085
+     1.0         0.3664          0.2708        75.7658         25.0465
+
+== stage 2 at rank 5: 100 starts vs a start at the truth (aligned)
+                  reached_truth_objective  rel_restarts  rel_truth_start
+frac noise l2                                                           
+0.05 0.3   0.001                      1.0         1.135            0.928
+           0.010                      1.0         1.065            0.949
+           0.100                      1.0         1.004            0.958
+     1.0   0.001                      1.0         1.960            1.837
+           0.010                      1.0         1.878            1.954
+           0.100                      1.0         1.484            1.332
+0.10 0.3   0.001                      0.7         1.299            0.555
+           0.010                      0.9         1.053            0.650
+           0.100                      1.0         0.908            0.863
+     1.0   0.001                      1.0         4.120            5.895
+           0.010                      1.0         3.680            2.982
+           0.100                      1.0         1.954            1.144
+0.20 0.3   0.001                      0.9         0.048            0.048
+           0.010                      0.9         0.106            0.097
+           0.100                      1.0         0.314            0.314
+     1.0   0.001                      1.0         6.131            8.623
+           0.010                      1.0         3.862            3.231
+           0.100                      0.9         0.574            0.635
+0.40 0.3   0.001                      1.0         0.013            0.013
+           0.010                      1.0         0.015            0.015
+           0.100                      1.0         0.097            0.106
+     1.0   0.001                      1.0         3.688            0.343
+           0.010                      1.0         1.485            0.334
+           0.100                      1.0         0.381            0.381
+0.80 0.3   0.001                      1.0         0.011            0.011
+           0.010                      1.0         0.012            0.012
+           0.100                      1.0         0.046            0.054
+     1.0   0.001                      1.0         0.255            0.255
+           0.010                      1.0         0.255            0.255
+           0.100                      1.0         0.279            0.293
+
+best L2 in hindsight at rank 5 (diagnostic only, uses the test pairs), median rel error:
+frac  noise
+0.05  0.3      0.997
+      1.0      1.484
+0.10  0.3      0.903
+      1.0      1.954
+0.20  0.3      0.048
+      1.0      0.574
+0.40  0.3      0.013
+      1.0      0.336
+0.80  0.3      0.011
+      1.0      0.254
+
+== selected hyper-parameters, restart variability and time (aligned, frac <= 0.2)
+                   rank5  l2_median  l2_is_0p1   cv_mse  main_rel  inter_rel_all  starts_at_best  starts_spread   seconds
+method                                                                                                                   
+fixed_nomain      0.8667      0.100     0.7333  17.2514    0.1089         1.5397           0.165         0.0390  125.0241
+oracle_U_fixed    1.0000      0.100     0.6333  13.7529    0.0054         0.7534           0.240         0.0942  103.0501
+oracle_subspace   1.0000      0.010     0.4667  13.3383    0.0061         0.9068           0.050         0.0260   65.1782
+subspace_nomain   0.7833      0.055     0.5000  14.5161    0.1089         1.3712           0.020         0.0400  250.5075
+two_stage         0.4667      0.100     0.7833  14.2042    0.0380         0.9275           0.030         0.0123  233.2686
+two_stage_cv      0.9500      0.010     0.4667  10.6117    0.0114         1.0429           0.030         0.0245  233.3457
+two_stage_refine  0.9500      0.010     0.4500  10.6117    0.0104         1.0429           0.030         0.0263  233.3084
+
+variant chosen by CV (two_stage_cv):
+variant  two_stage  two_stage_refine
+frac                                
+0.05             0                20
+0.10             0                20
+0.20             4                16
+0.40             0                20
+0.80             0                20
+
+== other generative models (descriptive, 3 seeds; median reduction of two_stage_cv; previous joint result in brackets)
+two_stage_cv 
+           vs_additive                         vs_lowrank                         vs_independent                                
+frac             0.05  0.10  0.20  0.40  0.80       0.05  0.10  0.20  0.40  0.80           0.05          0.10  0.20  0.40  0.80
+scenario                                                                                                                       
+fullrank         0.56  0.59  0.62  0.65  0.67      -0.05 -0.01 -0.01 -0.00 -0.00   1.200000e-01  2.200000e-01  0.13  0.12  0.05
+none             0.89  0.92  0.96  0.98  0.99      -0.02 -0.04 -0.00 -0.00 -0.00  -1.086324e+44 -7.939303e+45 -0.21  1.00  1.00
+partial          0.55  0.77  0.85  0.94  0.98      -0.09  0.12  0.51  0.64  0.81   8.000000e-02  2.600000e-01  0.07 -0.30 -0.12
+subspace         0.57  0.25  0.86  0.97  0.99      -0.04 -0.25  0.54  0.85  0.94   2.000000e-02 -2.000000e-01  0.47  0.75  0.88
+unrelated        0.58  0.61  0.65  0.81  0.97      -0.04 -0.04 -0.00  0.00  0.79   1.500000e-01  2.800000e-01  0.05 -2.12 -0.43
+joint 
+           vs_additive                         vs_lowrank                         vs_independent                                                        
+frac             0.05  0.10  0.20  0.40  0.80       0.05  0.10  0.20  0.40  0.80           0.05          0.10          0.20          0.40          0.80
+scenario                                                                                                                                               
+fullrank         0.56  0.54  0.61  0.64  0.66      -0.05 -0.05 -0.06 -0.03 -0.02   1.100000e-01  9.000000e-02  1.000000e-01 -1.000000e-02 -1.000000e-01
+none             0.88  0.91  0.95  0.97  0.98      -0.06 -0.13 -0.11 -0.13 -0.38  -1.405768e+45 -5.372978e+46 -5.934837e+45 -1.767840e+42 -4.137626e+40
+partial          0.58  0.60  0.85  0.94  0.98      -0.04 -0.05  0.35  0.69  0.83   7.000000e-02  1.600000e-01 -1.700000e-01 -1.820000e+00 -1.580000e+00
+subspace         0.56  0.19  0.76  0.97  0.99      -0.02 -0.22  0.50  0.87  0.93   7.000000e-02 -1.000000e-01 -3.600000e-01  6.100000e-01  7.300000e-01
+unrelated        0.57  0.62  0.64  0.90  0.98      -0.05 -0.08 -0.05  0.48  0.87   1.200000e-01  2.500000e-01 -4.000000e-02 -2.390000e+00 -1.430000e+00
+/home/koki/dev/PerturbTensor-experiments/scripts/synthetic/analyze_two_stage.py:152: UserWarning: linestyle is redundantly defined by the 'linestyle' keyword argument and the fmt string "o-" (-> linestyle='-'). The keyword argument will take precedence.
+  ax.plot(q.index * 100, q[0.5], "o-", color=c, label=lab, ms=4,
+/home/koki/dev/PerturbTensor-experiments/scripts/synthetic/analyze_two_stage.py:152: UserWarning: linestyle is redundantly defined by the 'linestyle' keyword argument and the fmt string "o-" (-> linestyle='-'). The keyword argument will take precedence.
+  ax.plot(q.index * 100, q[0.5], "o-", color=c, label=lab, ms=4,

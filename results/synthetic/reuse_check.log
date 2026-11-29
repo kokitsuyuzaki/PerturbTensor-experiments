@@ -1,0 +1,15 @@
+PerturbTensor 0.3.0
+ frac  noise  seed      method  pred_mse  pred_mse_new  pred_rel_diff  inter_rel_diff  same_grid_point
+ 0.05    0.3     0      shared  0.307583      0.307583            0.0             0.0             True
+ 0.05    0.3     0 independent  0.303081      0.303081            0.0             0.0             True
+ 0.05    1.0     0      shared  0.736319      0.736319            0.0             0.0             True
+ 0.05    1.0     0 independent  0.798518      0.798518            0.0             0.0             True
+ 0.10    0.3     0      shared  0.331325      0.331325            0.0             0.0             True
+ 0.10    0.3     0 independent  0.290249      0.290249            0.0             0.0             True
+ 0.10    1.0     0      shared  0.625808      0.625808            0.0             0.0             True
+ 0.10    1.0     0 independent  0.691850      0.691850            0.0             0.0             True
+ 0.20    0.3     0      shared  0.099285      0.099285            0.0             0.0             True
+ 0.20    0.3     0 independent  0.118371      0.118371            0.0             0.0             True
+ 0.20    1.0     0      shared  0.482720      0.482720            0.0             0.0             True
+ 0.20    1.0     0 independent  0.421131      0.421131            0.0             0.0             True
+max relative difference: 8.881784197001252e-16

@@ -7,3 +7,6 @@ cpu:  x 32 threads
 gpu: NVIDIA RTX 6000 Ada Generation
 threads per worker: 1 (OMP/MKL/OPENBLAS/torch); all fits on CPU
 GEARS env (ptexp-gears): cell-gears 0.1.2, used only to generate the official splits
+
+two-stage re-evaluation (2026-11-29): PerturbTensor 80ee4b8 (0.3.0); same python/torch/numpy/scipy as above;
+baselines (additive, lowrank_additive, independent, fm, shared) reused from the 0.2.1 run, see results/synthetic/reuse_check.csv
