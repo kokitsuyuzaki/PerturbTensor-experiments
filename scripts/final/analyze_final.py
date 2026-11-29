@@ -108,7 +108,7 @@ for seed in range(1, 6):
     graphs.append(g)
     for m in RERUN:
         if m == "no_change":
-            pred, delta, sse_all = np.tile(ctrl, (len(te), 1)), np.zeros_like(obs), None
+            pred, delta = np.tile(ctrl, (len(te), 1)), np.zeros_like(obs)
             sse_all = ((D["ctrl"] - Y[te]) ** 2).sum(1)
         elif m == "additive":
             pred, delta, sse_all = add, np.zeros_like(obs), sse_all_add
@@ -128,7 +128,11 @@ for seed in range(1, 6):
                 pearson_delta=pearson(pred[q] - ctrl, obs[q] - ctrl),
                 mse_all_genes=float(sse_all[q] / Y.shape[1]),
                 delta_mse=float((de ** 2).mean()), delta_rmse=float(np.sqrt((de ** 2).mean())),
-                delta_pearson=pearson(delta[q], d_obs[q]) if delta[q].std() > 0 else np.nan,
+                # a predicted interaction below float32 resolution counts as exactly zero
+                delta_pearson=(pearson(delta[q], d_obs[q]) if np.abs(delta[q]).max() > 1e-5
+                               else np.nan),
+                delta_pred_ms=float((delta[q] ** 2).mean()),
+                zero_interaction=bool(np.abs(delta[q]).max() <= 1e-5),
                 delta_rel=float((de ** 2).sum() / (d_obs[q] ** 2).sum()),
                 delta_obs_ms=float((d_obs[q] ** 2).mean()), delta_noise=float(d_noise[q]),
                 y_noise=float(y_noise[q]),
@@ -157,7 +161,8 @@ summ = pairs.groupby("method").agg(
     pearson_delta=("pearson_delta", "mean"), mse=("mse", "mean"), rmse=("rmse", "mean"),
     mse_all_genes=("mse_all_genes", "mean"), delta_mse=("delta_mse", "mean"),
     delta_rmse=("delta_rmse", "mean"), delta_pearson=("delta_pearson", "mean"),
-    delta_rel_mean=("delta_rel", "mean"))
+    delta_rel_mean=("delta_rel", "mean"), delta_pred_ms=("delta_pred_ms", "mean"),
+    share_zero_interaction=("zero_interaction", "mean"))
 for m in summ.index:
     summ.loc[m, "l2_red_vs_additive"] = 1 - w["l2"][m].mean() / w["l2"]["additive"].mean()
     summ.loc[m, "share_pairs_better_than_additive"] = (w["l2"][m] < w["l2"]["additive"]).mean()

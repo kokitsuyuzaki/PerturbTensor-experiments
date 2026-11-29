@@ -3,20 +3,22 @@
 [PerturbTensor](https://github.com/kokitsuyuzaki/PerturbTensor) の Proof of Concept とベンチマーク。
 パッケージ本体はこのリポジトリに含めず、インストールして使う（使用 commit は `results/environment.txt`）。
 
-## 現在の結論（2026-11-29）
+## 最終結論（2026-11-29）
 
-**最終判定は No-Go。Gate 2（合成データ）を PASS できず、実データ以降のベンチマークは実行していない。**
-要約は [`docs/PoC_summary.md`](docs/PoC_summary.md)、最初の PoC の詳細は [`docs/PoC_report.md`](docs/PoC_report.md)。
+**合成データ・実データのどちらの PoC でも No-Go。研究はここで終了した。**
+要約は [`docs/PoC_summary.md`](docs/PoC_summary.md)、実データでの最終 PoC は [`docs/final_PoC_report.md`](docs/final_PoC_report.md)。
 
-| Gate | 判定 |
+| PoC | 判定 |
 | --- | --- |
-| 1 数学的・実装上の正当性 | PASS |
-| 2 モデル構造の有効性（合成データ）、同時最適化（v0.2.1）| FAIL |
-| 2 同上、二段階推定（v0.3.0、一度限りの改良）| INCONCLUSIVE（中央値は基準を満たすが、正の割合が 65% で 75% に届かない）|
-| 3 実データ（Norman）| 未実行 |
+| 合成データ：Gate 1 実装の正当性 | PASS |
+| 合成データ：Gate 2 モデル構造の有効性 | 同時最適化（v0.2.1）で FAIL、二段階推定（v0.3.0）で INCONCLUSIVE → No-Go |
+| 実データ（Norman、Ahlmann-Eltze et al. 2025 のプロトコル）| Gate A 発現予測 PASS、B 相互作用 FAIL、C 因子共有 FAIL、D 頑健性 PASS → **No-Go** |
 
-観測ペア 5〜10% の条件では、真の遺伝子因子を与えても未観測ペアの相互作用が決まらない。
-観測ペア 20% 以上では、二段階推定は全比較対象に勝つ（基準外の補足）。
+- Norman では、提案法は加法モデル（平均 L2 2.766）と既報の深層学習手法には勝つ（2.419）が、相互作用を持たない低ランク加法モデル（2.271）に負ける。
+- 未観測ペアの相互作用は、どのモデルも「0 と予測」に勝てなかった。学習ペアが全ペアの 1.2% しか無い。
+- 主効果と相互作用が低ランクの遺伝子空間を共有していること自体は、Norman で確認できた。
+
+![final](figures/final_standard_accuracy.png)
 
 ![synthetic](figures/synthetic_heldout_pairs.png)
 
@@ -24,7 +26,9 @@
 
 ## 文書
 
-- [`docs/PoC_summary.md`](docs/PoC_summary.md)：結果の要約と最終判定（二段階推定による再判定を含む）
+- [`docs/PoC_summary.md`](docs/PoC_summary.md)：全 PoC の結果の要約と最終判定
+- [`docs/final_PoC_report.md`](docs/final_PoC_report.md)：Norman 実データでの最終 PoC の報告
+- [`docs/final_go_no_go.md`](docs/final_go_no_go.md)：最終 PoC の基準（評価前に確定）
 - [`docs/PoC_report.md`](docs/PoC_report.md)：最初の PoC の報告
 - [`docs/go_no_go.md`](docs/go_no_go.md)：事前に確定した Go/No-Go 基準と変更履歴
 - [`docs/benchmark_survey.md`](docs/benchmark_survey.md)：先行研究と標準ベンチマークの調査
@@ -39,6 +43,7 @@ ptexp/       共通コード（比較手法、合成データ、評価尺度）
 scripts/
   package_checks/  符号付き重み λ の導入前後での局所解頻度の比較
   synthetic/       Gate 1、Gate 2、原因分析、二段階推定による再判定（`run_two_stage.py`、`analyze_two_stage.py`）
+  final/           最終 PoC（Norman）：実行、構造解析、集計と作図
   real_data/       Norman の前処理、加法ベースラインの再現確認、設定 A の実行・集計（未実行）
   archive/         廃止したプロトコル用のスクリプト
 results/     CSV（機械可読）と計算環境

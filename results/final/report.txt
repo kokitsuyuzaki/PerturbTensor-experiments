@@ -1,0 +1,101 @@
+== Norman, Ahlmann-Eltze protocol: 62 held-out doubles x 5 seeds, 1,000 genes
+   (* = published per-pair scores of Ahlmann-Eltze et al. 2025, not rerun)
+                                                    name       l2  pearson_delta     mse    rmse  mse_all_genes  delta_mse  delta_rmse  delta_pearson  delta_rel_mean  delta_pred_ms share_zero_interaction  l2_red_vs_additive  share_pairs_better_than_additive  mse_red_vs_additive  mse_red_vs_lowrank_additive  mse_red_vs_independent  delta_mse_red_vs_zero  delta_mse_red_vs_independent
+method                                                                                                                                                                                                                                                                                                                                                                                          
+lowrank_additive                       Low-rank additive   2.2710         0.9059  0.0060  0.0718         0.0007     0.0089      0.0875            NaN          1.0000         0.0000                    1.0              0.1789                            0.8258               0.3300                       0.0000                  0.1566                 0.0000                        0.0403
+factorize_recover    Factorize-recover (FR-Perturb-like)   2.3067         0.9041  0.0062  0.0729         0.0008     0.0089      0.0875            NaN          1.0000         0.0000                    1.0              0.1660                            0.8129               0.3074                      -0.0336                  0.1282                 0.0000                        0.0403
+fm                                 Factorization machine   2.3439         0.9045  0.0065  0.0741         0.0008     0.0093      0.0887         0.0423          1.0525         0.0004               0.770968              0.1525                            0.7903               0.2734                      -0.0845                  0.0853                -0.0387                        0.0032
+pt_two_stage                    PerturbTensor, two-stage   2.3751         0.9038  0.0065  0.0751         0.0008     0.0089      0.0875            NaN          1.0000         0.0000                    1.0              0.1413                            0.8355               0.2783                      -0.0771                  0.0916                 0.0000                        0.0403
+pt_cv                  PerturbTensor, CV choice (formal)   2.4193         0.9026  0.0070  0.0765         0.0008     0.0093      0.0882         0.1483          1.0325         0.0006               0.716129              0.1253                            0.7903               0.2175                      -0.1679                  0.0150                -0.0413                        0.0007
+independent                           Non-shared factors   2.4257         0.8988  0.0071  0.0767         0.0008     0.0093      0.0883         0.1369          1.0607         0.0008               0.383871              0.1230                            0.7484               0.2056                      -0.1857                  0.0000                -0.0420                        0.0000
+quadratic_ridge           Quadratic ridge (MIMOSCA-like)   2.4864         0.8942  0.0071  0.0786         0.0009     0.0089      0.0875            NaN          1.0000         0.0000                    1.0              0.1010                            0.6065               0.2025                      -0.1903                 -0.0039                 0.0000                        0.0403
+pt_joint                            PerturbTensor, joint   2.5203         0.8919  0.0077  0.0797         0.0009     0.0096      0.0890         0.0994          1.0856         0.0011               0.367742              0.0888                            0.6581               0.1350                      -0.2910                 -0.0888                -0.0687                       -0.0256
+pt_two_stage_refine    PerturbTensor, two-stage + refine   2.6129         0.8858  0.0086  0.0826         0.0010     0.0100      0.0899         0.1439          1.0681         0.0011               0.596774              0.0553                            0.6161               0.0401                      -0.4327                 -0.2083                -0.1214                       -0.0761
+additive                     Additive (observed singles)   2.7658         0.8918  0.0089  0.0875         0.0011     0.0089      0.0875            NaN          1.0000         0.0000                    1.0              0.0000                            0.0000               0.0000                      -0.4925                 -0.2588                 0.0000                        0.0403
+pub:geneformer                               Geneformer*   3.4785         0.7728     NaN     NaN            NaN        NaN         NaN            NaN             NaN            NaN                    NaN             -0.2577                            0.2710                  NaN                          NaN                     NaN                    NaN                           NaN
+pub:gears                                         GEARS*   4.0956         0.6311     NaN     NaN            NaN        NaN         NaN            NaN             NaN            NaN                    NaN             -0.4808                            0.1194                  NaN                          NaN                     NaN                    NaN                           NaN
+pub:scbert                                       scBERT*   4.2793         0.6101     NaN     NaN            NaN        NaN         NaN            NaN             NaN            NaN                    NaN             -0.5472                            0.1194                  NaN                          NaN                     NaN                    NaN                           NaN
+pub:uce                                             UCE*   4.2794         0.6101     NaN     NaN            NaN        NaN         NaN            NaN             NaN            NaN                    NaN             -0.5472                            0.1194                  NaN                          NaN                     NaN                    NaN                           NaN
+pub:scgpt                                         scGPT*   4.6159         0.5269     NaN     NaN            NaN        NaN         NaN            NaN             NaN            NaN                    NaN             -0.6689                            0.1032                  NaN                          NaN                     NaN                    NaN                           NaN
+pub:scfoundation                           scFoundation*   4.7216         0.5372     NaN     NaN            NaN        NaN         NaN            NaN             NaN            NaN                    NaN             -0.7071                            0.0548                  NaN                          NaN                     NaN                    NaN                           NaN
+no_change                                   Control mean   5.6165            NaN  0.0359  0.1776         0.0033     0.0089      0.0875            NaN          1.0000         0.0000                    1.0             -1.0307                            0.0645              -3.0097                      -4.9845                 -4.0472                 0.0000                        0.0403
+pub:cpa                                             CPA*  12.2047         0.1461     NaN     NaN            NaN        NaN         NaN            NaN             NaN            NaN                    NaN             -3.4127                            0.0000                  NaN                          NaN                     NaN                    NaN                           NaN
+
+zero-interaction model: interaction MSE 0.00895; measurement noise in Delta_obs 0.00251 (28% of it); noise in a pair mean 0.00155
+
+selected hyper-parameters (rank, L2) per seed:
+seed                           1            2            3            4            5
+method                                                                              
+factorize_recover    (80, 0.001)  (80, 0.001)  (80, 0.001)  (80, 0.001)  (80, 0.001)
+fm                     (2, 0.01)   (80, 0.01)    (2, 0.01)    (2, 0.01)    (2, 0.01)
+independent           (80, 0.01)   (40, 0.01)   (80, 0.01)   (40, 0.01)   (40, 0.01)
+lowrank_additive      (80, 0.01)   (80, 0.01)   (80, 0.01)   (80, 0.01)   (80, 0.01)
+pt_cv                 (80, 0.01)    (80, 0.1)   (80, 0.01)    (80, 0.3)    (80, 0.1)
+pt_joint              (40, 0.01)   (40, 0.01)   (80, 0.01)   (20, 0.03)   (80, 0.01)
+pt_two_stage           (80, 0.1)    (80, 0.1)    (80, 0.3)    (80, 0.3)    (80, 0.1)
+pt_two_stage_refine   (80, 0.01)   (40, 0.03)  (40, 0.003)   (40, 0.03)   (40, 0.01)
+quadratic_ridge           (0.1,)       (0.1,)       (0.1,)       (0.1,)       (0.1,)
+pt_cv variant per seed: {1: 'pt_two_stage_refine', 2: 'pt_two_stage', 3: 'pt_joint', 4: 'pt_two_stage', 5: 'pt_two_stage'}
+
+== training pair graph
+                                    0       1       2       3       4
+deg_min                          0.00    0.00    0.00    0.00    0.00
+deg_mean                         1.25    1.25    1.25    1.25    1.25
+deg_max                          7.00    8.00    6.00    8.00    8.00
+n_isolated                      47.00   46.00   45.00   45.00   48.00
+n_deg_le1                       69.00   70.00   68.00   68.00   71.00
+n_components                    56.00   52.00   53.00   53.00   56.00
+n_nonbipartite_components        3.00    2.00    2.00    2.00    1.00
+frac_vertices_in_nonbipartite    0.41    0.46    0.41    0.41    0.36
+seed                             1.00    2.00    3.00    4.00    5.00
+n_vertices                     101.00  101.00  101.00  101.00  101.00
+n_edges                         63.00   63.00   63.00   63.00   63.00
+test_pairs_with_isolated_gene   16.00   26.00   19.00   21.00   21.00
+test_pairs_min_degree_le1       38.00   44.00   32.00   39.00   33.00
+test_pairs_determined_rank2     37.00   34.00   39.00   35.00   32.00
+test_pairs_determined_rank5     37.00   34.00   39.00   35.00   32.00
+test_pairs_determined_rank80     0.00    0.00    0.00    0.00    0.00
+
+== gates (formal candidate: pt_cv)
+criterion                                                   condition   value   met gate_verdict
+       A1                                            mean L2 <= 2.628  2.4193  True         PASS
+       A2                          Pearson delta >= additive (0.8918)  0.9026  True         PASS
+       A3 mean L2 < best published deep model (3.478, pub:geneformer)  2.4193  True         PASS
+       B1                    interaction MSE reduction vs zero >= 10% -0.0413 False         FAIL
+       B2                    MSE reduction vs low-rank additive >= 5% -0.1679 False         FAIL
+       C1               interaction MSE reduction vs non-shared >= 5%  0.0007 False         FAIL
+       C2                                 MSE <= non-shared (0.00711)  0.0070  True         FAIL
+       D1       share of pair evaluations better than additive >= 75%  0.7903  True         PASS
+       D2 mean L2 gain over additive without the 31 largest gains > 0  0.1887  True         PASS
+
+FINAL VERDICT: NO-GO {'A': 'PASS', 'B': 'FAIL', 'C': 'FAIL', 'D': 'PASS'}
+
+== paired comparisons over the 122 unique held-out pairs (seed-averaged; 95% bootstrap intervals)
+                             estimate (unique pairs)  pair bootstrap 2.5%  pair bootstrap 97.5%  gene bootstrap 2.5%  gene bootstrap 97.5%
+l2_gain_vs_additive                           0.3799               0.2838                0.4873               0.2026                0.6320
+mse_red_vs_additive                           0.2408               0.1662                0.3147               0.1146                0.3586
+mse_red_vs_lowrank                           -0.1608              -0.2582               -0.0776              -0.3609               -0.0088
+mse_red_vs_independent                        0.0178              -0.0568                0.0874              -0.1251                0.1349
+delta_red_vs_zero                            -0.0302              -0.0910                0.0295              -0.1127                0.0374
+delta_red_vs_independent                      0.0007              -0.0508                0.0520              -0.0836                0.0672
+lowrank_l2_gain_vs_additive                   0.5257               0.4110                0.6523               0.2622                0.8776
+
+== by the smaller training degree of the two genes (3 = 3 or more)
+       delta_pearson        delta_rel                                           l2                                        n
+method   independent  pt_cv  additive independent lowrank_additive  pt_cv additive independent lowrank_additive  pt_cv     
+deg                                                                                                                        
+0                NaN    NaN       1.0       1.000              1.0  1.000    2.604       2.401            2.294  2.381  103
+1              0.056 -0.002       1.0       1.052              1.0  1.071    2.839       2.470            2.319  2.547   83
+2              0.235  0.234       1.0       1.010              1.0  1.027    2.806       2.359            2.247  2.378   56
+3              0.144  0.247       1.0       1.205              1.0  1.039    2.889       2.464            2.196  2.355   68
+
+== mean L2 per seed
+method  additive  lowrank_additive  independent  pt_joint  pt_two_stage  pt_two_stage_refine  pt_cv
+seed                                                                                               
+1          2.833             2.302        2.517     2.605         2.431                2.600  2.600
+2          2.692             2.216        2.388     2.438         2.287                2.562  2.287
+3          2.840             2.295        2.392     2.442         2.390                2.820  2.442
+4          2.555             2.151        2.291     2.630         2.242                2.467  2.242
+5          2.910             2.391        2.540     2.486         2.525                2.617  2.525
+
+figures -> figures

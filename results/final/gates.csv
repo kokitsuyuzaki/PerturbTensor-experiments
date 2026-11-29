@@ -1,0 +1,10 @@
+criterion,condition,value,met,gate,gate_verdict
+A1,mean L2 <= 2.628,2.4192610404076778,True,A,PASS
+A2,Pearson delta >= additive (0.8918),0.9026176861133505,True,A,PASS
+A3,"mean L2 < best published deep model (3.478, pub:geneformer)",2.4192610404076778,True,A,PASS
+B1,interaction MSE reduction vs zero >= 10%,-0.04133442221352435,False,B,FAIL
+B2,MSE reduction vs low-rank additive >= 5%,-0.16794322557909047,False,B,FAIL
+C1,interaction MSE reduction vs non-shared >= 5%,0.000678119488625839,False,C,FAIL
+C2,MSE <= non-shared (0.00711),0.007002668618207092,True,C,FAIL
+D1,share of pair evaluations better than additive >= 75%,0.7903225806451613,True,D,PASS
+D2,mean L2 gain over additive without the 31 largest gains > 0,0.18868265282409769,True,D,PASS

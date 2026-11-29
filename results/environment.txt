@@ -10,3 +10,6 @@ GEARS env (ptexp-gears): cell-gears 0.1.2, used only to generate the official sp
 
 two-stage re-evaluation (2026-11-29): PerturbTensor 80ee4b8 (0.3.0); same python/torch/numpy/scipy as above;
 baselines (additive, lowrank_additive, independent, fm, shared) reused from the 0.2.1 run, see results/synthetic/reuse_check.csv
+
+final PoC on Norman (2026-11-29): PerturbTensor cc0dbbd (0.3.0); same python/torch/numpy/scipy as above; networkx 3.6.1;
+28 worker processes, 1 thread each, CPU only; cross-validation 2658 s, final fits 40 s
