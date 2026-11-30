@@ -17,6 +17,7 @@
 - Norman では、提案法は加法モデル（平均 L2 2.766）と既報の深層学習手法には勝つ（2.419）が、相互作用を持たない低ランク加法モデル（2.271）に負ける。
 - 未観測ペアの相互作用は、どのモデルも「0 と予測」に勝てなかった。学習ペアが全ペアの 1.2% しか無い。
 - 主効果と相互作用が低ランクの遺伝子空間を共有していること自体は、Norman で確認できた。
+- 追加検証（2026-11-30）：相互作用因子を TFActProfiler 由来の GRN 情報の空間に絞っても（`W = H B`、PerturbTensor 0.4.0）、事前に決めた基準を 1 つも満たさなかった。相互作用の誤差は 0 と予測する場合より 1.6% 悪く、シャッフル・ランダムな基底との差も無い（[`docs/grn_PoC_report.md`](docs/grn_PoC_report.md)）。
 
 ![final](figures/final_standard_accuracy.png)
 
@@ -30,6 +31,7 @@
 - [`docs/final_PoC_report.md`](docs/final_PoC_report.md)：Norman 実データでの最終 PoC の報告
 - [`docs/additive_ablation_report.md`](docs/additive_ablation_report.md)：追加検証。低ランク加法モデルの改善要因の切り分け（`scripts/ablation/`）
 - [`docs/bilinear_regression_report.md`](docs/bilinear_regression_report.md)：双線形回帰（Ahlmann-Eltze et al. 2025）と TFActProfiler 由来の Embedding のベンチマーク（`scripts/bilinear/`）
+- [`docs/grn_PoC_report.md`](docs/grn_PoC_report.md)：GRN 情報（TFActProfiler）で相互作用因子を絞った PerturbTensor の検証（`scripts/grn/`、基準は [`docs/grn_PoC_criteria.md`](docs/grn_PoC_criteria.md)）
 - [`docs/final_go_no_go.md`](docs/final_go_no_go.md)：最終 PoC の基準（評価前に確定）
 - [`docs/PoC_report.md`](docs/PoC_report.md)：最初の PoC の報告
 - [`docs/go_no_go.md`](docs/go_no_go.md)：事前に確定した Go/No-Go 基準と変更履歴

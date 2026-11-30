@@ -1,0 +1,6 @@
+deg_min,deg_mean,deg_max,n_isolated,n_deg_le1,n_components,n_nonbipartite_components,frac_vertices_in_nonbipartite,seed,n_train_pairs,test_isolated,test_degree1,test_degree2+,zero_feature_genes,train_pairs_with_zero_feature_gene,test_pairs_with_zero_feature_gene
+0,1.2475247524752475,7,47,69,56,3,0.40594059405940597,1,63,16,22,24,CKS1B,0,0
+0,1.2475247524752475,8,46,70,52,2,0.45544554455445546,2,63,26,18,18,CKS1B,0,0
+0,1.2475247524752475,6,45,68,53,2,0.40594059405940597,3,63,19,13,30,CKS1B,0,0
+0,1.2475247524752475,8,45,68,53,2,0.40594059405940597,4,63,21,18,23,CKS1B,0,0
+0,1.2475247524752475,8,48,71,56,1,0.3564356435643564,5,63,21,12,29,CKS1B,0,0

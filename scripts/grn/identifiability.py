@@ -17,7 +17,7 @@ about the fitted solution, or about whether H is the right space.
 import os
 
 for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
-    os.environ.setdefault(v, "2")
+    os.environ.setdefault(v, "1")
 import collections  # noqa: E402
 import itertools  # noqa: E402
 import sys  # noqa: E402
@@ -97,7 +97,7 @@ if __name__ == "__main__":
     jobs = [(s, k, d, R) for s, k, d, R in itertools.product(RG.SEEDS, KINDS, RG.DS, RG.RANKS)
             if k != "unrestricted" or d == RG.DS[0]]
     jobs.sort(key=lambda j: -j[3])
-    with Pool(12, initializer=RG.init) as pool:
+    with Pool(int(os.environ.get("IDENT_WORKERS", "2")), initializer=RG.init) as pool:
         rows = pool.map(job, jobs, chunksize=1)
     df = pd.DataFrame(rows).sort_values(["kind", "d", "rank", "seed"])
     df.to_csv(f"{OUT}/identifiability.csv", index=False)

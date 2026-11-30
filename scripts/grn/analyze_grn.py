@@ -323,7 +323,7 @@ for ax, s in zip(axes, STRATA):
     ax.axhline(10, color=INK, lw=0.8, ls=(0, (3, 3)))
     n = t[t.model == "tfact"].shape[0]
     title = {"all": "All pairs", "isolated": "With an isolated gene",
-             "degree1": "No isolated, a degree-1 gene", "degree2+": "Both genes degree 2+"}[s]
+             "degree1": "A degree-1 gene", "degree2+": "Both degree 2+"}[s]
     ax.set_title(f"{title} (n = {n})", fontsize=9, loc="left")
     ax.set_xticks(range(len(inter)), ["7 none", "8 TFAct", "9 shuffled", "10 random",
                                       "11 single"], rotation=30, ha="right")

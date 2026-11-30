@@ -1,0 +1,12 @@
+criterion,condition,value,met,criterion_met
+A,interaction MSE reduction vs zero interaction >= 10%,-0.015543710537237798,False,False
+B,mean L2 <= 2.157,2.3074633781712888,False,False
+C,interaction MSE reduction vs shuffled H >= 5%,-0.015543710537237576,False,False
+C,interaction MSE reduction vs random H >= 5%,-0.0036829713107271456,False,False
+C,interaction MSE reduction vs single-effect H >= 5%,-0.030460834949558313,False,False
+D,pairs with an isolated gene: interaction MSE reduction vs zero >= 10%,-0.014361805333459099,False,False
+E,E1: improved in 5 seeds and interval excludes 0 (interaction MSE vs zero interaction),2.0,False,False
+E,E2: improved in 5 seeds and interval excludes 0 (mean L2 vs nuclear-norm additive (model 4)),1.0,False,False
+E,E3: improved in 5 seeds and interval excludes 0 (interaction MSE vs shuffled H (model 9)),2.0,False,False
+E,E4: improved in 5 seeds and interval excludes 0 (interaction MSE vs random H (model 10)),3.0,False,False
+E,E5: improved in 5 seeds and interval excludes 0 (interaction MSE vs single-effect H (model 11)),1.0,False,False

@@ -17,3 +17,6 @@ final PoC on Norman (2026-11-29): PerturbTensor cc0dbbd (0.3.0); same python/tor
 2026-11-29 additive ablation: scripts/ablation (closed-form numpy/scipy; E = PerturbTensor 0.3.0, same env as the final PoC)
 
 2026-11-30 bilinear regression: scripts/bilinear (numpy/scipy closed form; official check with R 4.3.3 + Matrix 1.6.5, linear_perturbation_prediction-Paper bfa6eee, tfactprofiler 0.1.2; TFactprofiler_all.csv Zenodo 20779282)
+
+2026-11-30 GRN PoC: scripts/grn; PerturbTensor 1901291 (0.4.0); same python/torch/numpy/scipy as above;
+30 worker processes, 1 thread each, CPU only; cross-validation 13124 s (11,520 jobs), final fits 72 s
