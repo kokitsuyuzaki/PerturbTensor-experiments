@@ -1,0 +1,15 @@
+,value
+n_edges,2606176
+n_tf,2017
+n_targets,18163
+genes,19264
+genes_covered_as_target,18030
+eval_genes_covered_as_target,956
+gene_matrix_rank,1898
+perturbations,101
+perturbations_covered_as_tf,51
+perturbations_covered_as_target,99
+perturbations_not_covered,CKS1B
+perturbation_matrix_features,20180
+perturbation_matrix_rank,100
+seconds_gene_svd,8.36600637435913
