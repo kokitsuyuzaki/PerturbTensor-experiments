@@ -334,5 +334,5 @@ if __name__ == "__main__":
             "data/bilinear/cv_all.csv.gz", index=False)
         pd.DataFrame([r for x in res for r in x[1]]).sort_values(keys).to_csv(
             f"{OUT}/grid.csv", index=False)
-        pd.DataFrame([r for x in res for r in x[2]]).to_csv(f"{OUT}/pairs.csv", index=False)
+        pd.DataFrame([r for x in res for r in x[2]]).to_csv(f"{OUT}/pairs.csv.gz", index=False)
     print(f"{a.step}: {time.time() - t0:.0f} s")
