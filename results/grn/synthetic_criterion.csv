@@ -1,0 +1,2 @@
+criterion,value,threshold,met,n
+synthetic A recovery on isolated pairs,0.0003446876067454,0.05,True,5

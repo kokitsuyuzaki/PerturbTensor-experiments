@@ -1,0 +1,49 @@
+[ok] v0.4.0 without features = stored final-PoC predictions (seed 1) max abs diff 0.00e+00
+[ok] ptexp.featint.fit(F=None) = final-PoC fit max abs diff 0.00e+00
+[ok] basis tfact      d= 2: orthonormal, nested, spans F; zero rows 1 
+[ok] basis tfact      d= 5: orthonormal, nested, spans F; zero rows 1 
+[ok] basis tfact      d=10: orthonormal, nested, spans F; zero rows 1 
+[ok] basis tfact      d=20: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle1   d= 2: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle1   d= 5: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle1   d=10: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle1   d=20: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle2   d= 2: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle2   d= 5: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle2   d=10: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle2   d=20: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle3   d= 2: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle3   d= 5: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle3   d=10: orthonormal, nested, spans F; zero rows 1 
+[ok] basis shuffle3   d=20: orthonormal, nested, spans F; zero rows 1 
+[ok] basis random1    d= 2: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random1    d= 5: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random1    d=10: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random1    d=20: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random2    d= 2: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random2    d= 5: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random2    d=10: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random2    d=20: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random3    d= 2: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random3    d= 5: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random3    d=10: orthonormal, nested, spans F; zero rows 0 
+[ok] basis random3    d=20: orthonormal, nested, spans F; zero rows 0 
+[ok] basis single_svd d= 2: orthonormal, nested, spans F; zero rows 0 
+[ok] basis single_svd d= 5: orthonormal, nested, spans F; zero rows 0 
+[ok] basis single_svd d=10: orthonormal, nested, spans F; zero rows 0 
+[ok] basis single_svd d=20: orthonormal, nested, spans F; zero rows 0 
+[ok] shuffle = row permutation of tfact 
+[ok] zero-feature genes in tfact ['CKS1B']
+[ok] full-rank basis (identity) = unrestricted model: stage-2 objective rel diff 0.0e+00
+[ok] full-rank basis (random orthogonal 101 x 101) = unrestricted model: stage-2 objective rel diff 0.0e+00
+[ok] final / ablation: same 310 evaluations, additive L2 identical mean L2 2.766 / 2.766
+[ok] bilinear / ablation: same 310 evaluations, Ridge identical mean L2 2.321 / 2.321
+[ok] known score additive 2.7658 (expected 2.766)
+[ok] known score OLS (A2) 2.3564 (expected 2.356)
+[ok] known score Ridge (B2) 2.3214 (expected 2.321)
+[ok] known score nuclear norm 2.2710 (expected 2.271)
+[ok] known score PerturbTensor 2.4193 (expected 2.419)
+[ok] known score bilinear svd x I 2.3160 (expected 2.316)
+[ok] known score bilinear I x tf_raw 2.3440 (expected 2.344)
+47/47 checks passed
+
